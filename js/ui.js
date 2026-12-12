@@ -26,9 +26,9 @@
     if (t == null || t < 0) return `<div class="t back ${cls}" ${attrs}>${inner}</div>`;
     if (t < 27) {
       const k = 'mps'[Math.floor(t / 9)];
-      return `<div class="t ${k} ${cls}" data-t="${t}" ${attrs} aria-label="${M.tileName(t)}"><b>${(t % 9) + 1}</b><i>${['萬', '筒', '索'][Math.floor(t / 9)]}</i>${inner}</div>`;
+      return `<div class="t ${k} ${cls}" data-t="${t}" ${attrs} aria-label="${M.tileName(t)}">${M.tileSvg(t)}${inner}</div>`;
     }
-    return `<div class="t z z${t - 27} ${cls}" data-t="${t}" ${attrs} aria-label="${M.tileName(t)}"><b>${M.tileName(t)}</b>${inner}</div>`;
+    return `<div class="t z z${t - 27} ${cls}" data-t="${t}" ${attrs} aria-label="${M.tileName(t)}">${M.tileSvg(t)}${inner}</div>`;
   }
   const tiles = (list, cls = '') => list.map((t) => tile(t, cls)).join('');
   const exampleTiles = (str, win) => {
@@ -230,7 +230,7 @@
     const read = settings.assist ? `<span class="read-btn" data-read="${i}">読み</span>` : '';
     const backs = Math.max(0, M.sum(p.hand));
     const melds = p.melds.map((m) => `<span class="row" style="display:inline-flex;margin-right:3px">${m.kind === 'ankan' ? tile(-1, 'xs') + tile(m.t, 'xs') + tile(m.t, 'xs') + tile(-1, 'xs') : tiles(m.tiles, 'xs')}</span>`).join('');
-    const river = p.discards.map((d, ix) => `<div class="t ${d.t < 27 ? 'mps'[Math.floor(d.t / 9)] : 'z z' + (d.t - 27)} xs ${ix >= pv ? 'popin' : ''} ${d.called ? 'dim' : ''} ${d.tsumogiri ? 'tg' : ''} ${d.riichi ? 'rot' : ''}" data-t="${d.t}" ${d.t < 27 ? '' : ''}>${d.t < 27 ? '<b>' + ((d.t % 9) + 1) + '</b><i>' + ['萬', '筒', '索'][Math.floor(d.t / 9)] + '</i>' : '<b>' + M.tileName(d.t) + '</b>'}</div>`).join('');
+    const river = p.discards.map((d, ix) => tile(d.t, `xs ${ix >= pv ? 'popin' : ''} ${d.called ? 'dim' : ''} ${d.tsumogiri ? 'tg' : ''} ${d.riichi ? 'rot' : ''}`)).join('');
     return `<div class="opp ${g.turn === i && !g.done ? 'turn' : ''}"><div class="nm"><span><span class="av">${AV[i]}</span>${M.playerNames[i]}</span><span>${WIND[g.seatWind(i)]}</span></div>
       <div class="pt">${g.points[i].toLocaleString()}</div><div>${lab}${read}</div>
       <div class="row" style="margin-top:2px">${tiles(Array(backs).fill(-1), 'xs').slice(0, 9999)}</div>
@@ -247,7 +247,7 @@
     const p0 = g.pl[0];
     $('#center').innerHTML = `<span>あなた ${WIND[g.seatWind(0)]}家 ${g.dealer === 0 ? '(親)' : ''}</span><b style="color:var(--gold);font-size:16px">${g.points[0].toLocaleString()}点</b>${p0.riichi ? '<span class="chip r">リーチ中</span>' : ''}`;
     const pv0 = riverPrev(0, p0.discards.length);
-    $('#river0').innerHTML = `<div class="river">${p0.discards.map((d, ix) => `<div class="t ${d.t < 27 ? 'mps'[Math.floor(d.t / 9)] : 'z z' + (d.t - 27)} ${ix >= pv0 ? 'popin' : ''} ${d.called ? 'dim' : ''} ${d.tsumogiri ? 'tg' : ''} ${d.riichi ? 'rot' : ''}" style="--tw:17px">${d.t < 27 ? '<b>' + ((d.t % 9) + 1) + '</b><i>' + ['萬', '筒', '索'][Math.floor(d.t / 9)] + '</i>' : '<b>' + M.tileName(d.t) + '</b>'}</div>`).join('')}</div>`;
+    $('#river0').innerHTML = `<div class="river">${p0.discards.map((d, ix) => tile(d.t, `rv ${ix >= pv0 ? 'popin' : ''} ${d.called ? 'dim' : ''} ${d.tsumogiri ? 'tg' : ''} ${d.riichi ? 'rot' : ''}`)).join('')}</div>`;
     $('#melds').innerHTML = p0.melds.map((m) => `<div class="m">${m.kind === 'ankan' ? tile(-1, 'sm') + tile(m.t, 'sm') + tile(m.t, 'sm') + tile(-1, 'sm') : tiles(m.tiles, 'sm')}</div>`).join('');
     renderHand(!!(S.resolve && S.req && S.req.kind === 'turn'));
     $$('[data-read]').forEach((b) => (b.onclick = () => showRead(+b.dataset.read)));

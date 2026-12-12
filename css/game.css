@@ -107,3 +107,8 @@ button.ghost{background:linear-gradient(#ffffff2e,#ffffff14);box-shadow:0 3px 0 
 .title .logo,.title .tag,.title button,.title .foot{position:relative;z-index:1}
 .title .floaters{z-index:0}
 #bottom{margin-top:auto}
+/* ---- 牌の絵 ---- */
+.t .pic{width:92%;height:92%;display:block;margin:auto}
+.t.back .pic{display:none}
+.myriver .t.rv,.river .t.rv{--tw:17px}
+.t b,.t i{display:none}
